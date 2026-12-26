@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Видалення завдання{% endblock %}
+
+{% block content %}
+<div class="form-narrow">
+    <div class="page-head"><h1>Видалити завдання?</h1></div>
+    <p>Ви впевнені, що хочете видалити «<strong>{{ task.title }}</strong>»? Цю дію неможливо скасувати.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-danger">Так, видалити</button>
+            <a href="{{ task.get_absolute_url }}" class="btn btn-outline-secondary">Скасувати</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

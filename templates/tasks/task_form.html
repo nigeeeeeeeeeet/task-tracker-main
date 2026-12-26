@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="form-narrow">
+    <div class="page-head"><h1>{{ page_title }}</h1></div>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include 'tasks/_fields.html' %}
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'tasks:list' %}{% endif %}" class="btn btn-outline-secondary">Скасувати</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

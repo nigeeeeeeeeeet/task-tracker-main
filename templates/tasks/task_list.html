@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Усі завдання{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Завдання</h1>
+        <span class="count">Усього: {{ paginator.count }}</span>
+    </div>
+    <a href="{% url 'tasks:create' %}" class="btn btn-primary">Створити завдання</a>
+</div>
+
+<div id="filter-widget" class="mb-4">
+<form method="get" class="filter-form mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-lg">
+            <label class="form-label" for="{{ filter_form.q.id_for_label }}">{{ filter_form.q.label }}</label>
+            {{ filter_form.q }}
+        </div>
+        <div class="col-6 col-lg-2">
+            <label class="form-label" for="{{ filter_form.status.id_for_label }}">{{ filter_form.status.label }}</label>
+            {{ filter_form.status }}
+        </div>
+        <div class="col-6 col-lg-2">
+            <label class="form-label" for="{{ filter_form.priority.id_for_label }}">{{ filter_form.priority.label }}</label>
+            {{ filter_form.priority }}
+        </div>
+        {% if user.is_authenticated %}
+        <div class="col-12 col-lg-auto">
+            <div class="form-check mb-2">
+                {{ filter_form.mine }}
+                <label class="form-check-label" for="{{ filter_form.mine.id_for_label }}">{{ filter_form.mine.label }}</label>
+            </div>
+        </div>
+        {% endif %}
+        <div class="col-12 col-lg-auto d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Фільтрувати</button>
+            <a href="{% url 'tasks:list' %}" class="btn btn-outline-secondary">Скинути</a>
+        </div>
+    </div>
+</form>
+</div>
+
+{% if tasks %}
+<div class="task-list">
+    {% for task in tasks %}
+    <a href="{{ task.get_absolute_url }}" class="task-row priority-{{ task.priority }}{% if task.status == 'done' %} is-done{% endif %}">
+        <span>
+            <span class="task-title">{{ task.title }}</span>
+            <span class="task-sub">{{ task.author|default:"Без автора" }}</span>
+        </span>
+        <span><span class="pill status-{{ task.status }}">{{ task.get_status_display }}</span></span>
+        <span class="prio prio-{{ task.priority }}">{{ task.get_priority_display }}</span>
+        <span class="due{% if task.is_overdue %} overdue{% endif %}">
+            {% if task.due_date %}{{ task.due_date|date:"d.m.Y" }}{% else %}Без терміну{% endif %}
+        </span>
+    </a>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav class="mt-4" aria-label="Сторінки">
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">«</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">»</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% else %}
+<div class="empty">
+    <p>Завдань не знайдено. Змініть фільтри або створіть нове.</p>
+    <a href="{% url 'tasks:create' %}" class="btn btn-primary">Створити завдання</a>
+</div>
+{% endif %}
+{% endblock %}

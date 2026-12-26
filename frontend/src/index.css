@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:host {
+  --background: var(--surface, #fafaf8); --foreground: var(--ink, #1e2421); --primary: var(--brand, #2f6b4f);
+  --muted: var(--chip, #e4e8e2); --muted-foreground: var(--text-soft, #6b746e); --border: var(--line, #cfd4cd);
+  display: block; font-family: var(--font-sans, system-ui);
+}
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-primary: var(--primary); --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground); --color-border: var(--border);
+}
+*, ::before, ::after { border-color: var(--border); }
+button { cursor: pointer; }

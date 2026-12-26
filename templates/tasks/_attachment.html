@@ -1,0 +1,12 @@
+{% if item.attachment %}
+<div class="my-2">
+  {% if item.attachment_kind == 'image' %}
+    <img src="{{ item.attachment.url }}" alt="Вкладене зображення" class="img-fluid rounded">
+  {% elif item.attachment_kind == 'video' %}
+    <video src="{{ item.attachment.url }}" controls class="w-100 rounded"></video>
+  {% elif item.attachment_kind == 'audio' %}
+    <audio src="{{ item.attachment.url }}" controls class="w-100"></audio>
+  {% endif %}
+  <a href="{{ item.attachment.url }}" target="_blank" rel="noopener">Відкрити файл</a>
+</div>
+{% endif %}
